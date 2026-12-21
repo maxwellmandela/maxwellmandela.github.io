@@ -52,3 +52,24 @@
 .portrait-wrap img{width:112px;height:112px;object-fit:cover;object-position:center 25%;border-radius:50%;border:1px solid var(--line);filter:grayscale(.15)}
 .portrait-wrap span{font:9px/2 var(--mono);color:var(--muted)}.portrait-wrap b{color:var(--text)}
 @media(max-width:650px){.project-visual,.featured .project-visual{height:235px}.scan-card{transform:scale(.85) rotate(-4deg)}.code-window{width:85%;font-size:9px}.role-window>b{font-size:27px}.private-tag{font-size:7px}.portrait-wrap{margin-top:28px}}
+
+
+/* Immersive 3D presentation */
+#world{opacity:.94;filter:saturate(1.12)}
+.vignette{background:radial-gradient(ellipse at 68% 42%,rgba(9,13,18,.04) 0%,rgba(9,13,18,.25) 42%,rgba(9,13,18,.82) 100%)}
+.hero{isolation:isolate}
+.hero-copy{position:relative;z-index:2;text-shadow:0 2px 24px #090d12a8}
+.hero aside{z-index:2}
+.project{perspective:1100px;transform-style:preserve-3d}
+.project-visual{transform:translateZ(0);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .45s}
+.project:hover .project-visual{transform:perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-5px);border-color:#718d82;box-shadow:0 24px 65px #0006}
+.project-visual .visual-caption,.project-visual .visual-index,.project-visual .image-cta{transform:translateZ(24px)}
+.project h3{transition:color .25s}
+.project:hover h3{color:var(--lime)}
+.scan-card,.code-window,.role-window,.flip-ui,.resque-board{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.project:hover .scan-card{transform:rotate(-2deg) translateZ(24px) scale(1.025);box-shadow:0 35px 90px #000b}
+.project:hover .code-window{transform:rotate(-1deg) translateZ(24px) scale(1.025)}
+.project:hover .role-window{transform:rotate(1deg) translateZ(24px) scale(1.025)}
+.project:hover .flip-ui,.project:hover .resque-board{transform:translateZ(24px) rotate(0) scale(1.025)}
+@media(max-width:700px){#world{opacity:.55}.vignette{background:linear-gradient(90deg,rgba(9,13,18,.35),rgba(9,13,18,.62)),linear-gradient(0deg,#090d12 0%,transparent 55%)}.project:hover .project-visual{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){#world{opacity:.4}.project-visual,.scan-card,.code-window,.role-window,.flip-ui,.resque-board{transition:none!important}}
