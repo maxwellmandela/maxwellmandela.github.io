@@ -15,10 +15,10 @@ function material(color, opacity = 1, wireframe = false) {
   });
 }
 
-function makeLine(points, color = 0x76d8e6, opacity = .28) {
+function makeLine(points, color = 0x76d8e6, opacity = .28, parent = rig) {
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
   const line = new THREE.Line(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
-  rig.add(line);
+  parent.add(line);
   return line;
 }
 
@@ -124,7 +124,7 @@ function buildWorld() {
     makeLine([
       new THREE.Vector3(Math.cos(a) * 1.2, Math.sin(a) * 1.2, -.1),
       new THREE.Vector3(Math.cos(a) * 3.8, Math.sin(a) * 3.8, -.8)
-    ], i % 2 ? 0x76d8e6 : 0xc8f169, .13);
+    ], i % 2 ? 0x76d8e6 : 0xc8f169, .13, sculpture);
   }
 
   // Distant dust / stars.
