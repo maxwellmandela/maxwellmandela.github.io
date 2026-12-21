@@ -57,10 +57,11 @@ function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camer
 function setFocus(id){const d=departments.find(x=>x.id===id);if(!d)return;document.querySelectorAll('[data-focus]').forEach(b=>b.classList.toggle('active',b.dataset.focus===id));document.querySelector('#universe-hint').textContent=d.name+' · '+d.projects.join(' / ');targetRotY+=.45;document.querySelector('#work').scrollIntoView({behavior:reduced?'auto':'smooth'});document.querySelectorAll('.project').forEach(card=>{const title=card.querySelector('h3')?.textContent||'';card.classList.toggle('department-match',d.projects.some(p=>title.includes(p)||p.includes(title)))})}
 function init(){try{world=build();clock=new THREE.Clock();if(reduced)renderer.render(scene,camera);else draw();
  addEventListener('resize',resize,{passive:true});addEventListener('scroll',updateScroll,{passive:true});updateScroll();
- canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
- canvas.addEventListener('pointermove',e=>{if(!drag)return;targetRotY+=(e.clientX-lastX)*.006;targetRotX=clamp(targetRotX+(e.clientY-lastY)*.004,-.55,.55);lastX=e.clientX;lastY=e.clientY});
- canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
- canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();world.pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);world.rays.setFromCamera(world.pointer,camera);const hits=world.rays.intersectObjects(world.planets.map(p=>p.planet),false);if(hits.length){const d=hits[0].object.userData.department;setFocus(d.id)}});
+ const interactionSurface=document.querySelector('.universe-stage');
+ interactionSurface.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;interactionSurface.setPointerCapture(e.pointerId)});
+ interactionSurface.addEventListener('pointermove',e=>{if(!drag)return;targetRotY+=(e.clientX-lastX)*.006;targetRotX=clamp(targetRotX+(e.clientY-lastY)*.004,-.55,.55);lastX=e.clientX;lastY=e.clientY});
+ interactionSurface.addEventListener('pointerup',()=>drag=false);interactionSurface.addEventListener('pointercancel',()=>drag=false);
+ interactionSurface.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();world.pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);world.rays.setFromCamera(world.pointer,camera);const hits=world.rays.intersectObjects(world.planets.map(p=>p.planet),false);if(hits.length){const d=hits[0].object.userData.department;setFocus(d.id)}});
  document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>setFocus(b.dataset.focus)));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduced)draw()});
  }catch(e){canvas.style.display='none';console.warn('3D universe unavailable; content remains accessible.',e)}}
