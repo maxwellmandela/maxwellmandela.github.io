@@ -66,7 +66,7 @@ function animate(){
  system.rotation.y=lerp(system.rotation.y,rotY,.035);system.rotation.x=lerp(system.rotation.x,rotX,.035);
  const targetScale=lerp(.52,1.05,p);
  system.scale.setScalar(lerp(system.scale.x,targetScale,.045));
- const desktopX=lerp(3.6,2.25,p);system.position.x=lerp(system.position.x,mobile?0:desktopX,.035);
+ const desktopX=lerp(3.0,2.25,p);system.position.x=lerp(system.position.x,mobile?0:desktopX,.035);
  system.position.y=lerp(system.position.y,lerp(.1,-.15,p),.035);
  u.core.rotation.y=t*.17;u.core.rotation.x=Math.sin(t*.31)*.11;
  u.corona.rotation.y=-t*.08;u.corona.rotation.x=t*.045;
