@@ -1,113 +1,35 @@
-<!DOCTYPE html>
-<html ng-app="MaxwellMandela">
-
-<head>
-	<title>maxwellmandela - software developer</title>
-	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
-	<script src="https://kit.fontawesome.com/ca9b9e6f93.js" crossorigin="anonymous"></script>
-	<link href='http://fonts.googleapis.com/css?family=Open+Sans:300' rel='stylesheet' type='text/css'>
-
-	<style>
-		.convos {
-			padding-top: 6%;
-			opacity: 0.2;
-			font-size: smaller
-		}
-
-		.convos:hover {
-			opacity: 0.65;
-		}
-	</style>
-</head>
-
-<body class="container">
-	<div class="col-sm-6" style="padding-top: 7%; opacity: 0.97">
-		<div class="row">
-			<img src="max.png" style="height: 60px;
-				width: 60px;
-				border-radius: 50%;
-				float: left;
-				margin-top: 1em;">
-			<div class="col-xs-10">
-				<h3>Hello, I'm Max(<small>Maxwell M. Okoth</small>)</h3>
-				<p>I'm a software developer from Nairobi(KE)</p>
-			</div>
-		</div>
-
-
-		<hr>
-		Some experiments
-		<ul>
-			<li><a href="http://sss-client.herokuapp.com">GUI Scraper</a> - A configurable web scraper,</li>
-			<li><a href="https://wordpress.org/plugins/twentyfourth-wp-scraper/">The Scraper for WordPress</a> </li>
-
-			<li> <a href="http://htltechnology.co.ke/">Multi-tenancy laravel way</a> - An ERP for
-				htltechnology.co.ke
-			</li>
-			<li> <a href="https://tide.vercel.app/">Tide</a> - A crowd funding webapp done with nextjs!</li>
-			<li>Oh and I make perfect tea but do I say..</li>
-		</ul>
-
-		<hr>
-		Some technologies I use
-		<ul>
-			<li>Javascript(+ all the frontend crap spinned out of it )</li>
-			<li>Python(novice)</li>
-			<li>Php, MySql..yk what I mean</li>
-			<li>Etherium, yup!</li>
-			<li>MotoGP(haha)</li>
-		</ul>
-
-		<br>
-		<br>
-		<strong>profile</strong>
-		<p style="font-size: 20px;">
-			<a href="https://www.linkedin.com/in/maxwellmandela"><i class="fab fa-linkedin"></i></a>
-			<a href="https://github.com/maxwellmandela"><i class="fab fa-github"></i></a>
-			<a href="https://www.facebook.com/maxwell.m.okoth"><i class="fab fa-facebook"></i></a>
-			<a href="https://twitter.com/maxmandela"><i class="fab fa-twitter"></i></a>
-		</p>
-	</div>
-
-	<div class="col-sm-3 col-sm-offset-3 convos">
-		<div id="pillow-talk">
-
-		</div>
-	</div>
-
-	<script>
-		let convo = [
-			{ 'WHO IS THIS MAXO?': 'Excuse me did you say macho?' },
-			{ 'NO! MAX...errr O.? wtf!': 'Oh like what I am? Or who?' },
-			{ 'WHICHEVER!?': 'Said it already!! Soft... nvm *gets angry* ugh!!' },
-			{ 'ARE YOUR NERVES LOOSE?': 'What?' },
-			{ 'BREAKDOWN, YOU HAVE': 'Break down, I dont!!! **clenches fist' },
-			{ 'MENTAL': 'Oh haha I see, intresting, *not clenching fist' },
-			{ 'WANNA TALK POLITICKS?': 'No its Pillow tips dummy' },
-			{ 'JESUS DYU KNOW ANYTHING? AT ALL?': 'Python! Duh!' },
-			{ 'NO OUTSIDE THE COMPUTER I MEAN': 'course! Pillowtiping!! f* Duh!!' },
-			{ 'OKAY! WHAT A LIFELESS CREATURE': 'What a pillow!' },
-			{ 'DO YOU WRITE JAVA?': 'Ja-what?' },
-			{ 'HAHA': 'Pillow!!' },
-		]
-
-		let output = ''
-
-		convo.map((value, index) => {
-			let weird_statement = Object.keys(value)[0]
-			let weird_response = value[weird_statement]
-
-			let html = `
-			<span class="convo">
-				<strong>${weird_statement}</strong>
-				<p>${weird_response}</p>
-			</span>
-			`
-			output += html
-		})
-
-		document.getElementById('pillow-talk').innerHTML = output 
-	</script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d12">
+<meta name="description" content="Maxwell M. Okoth — Senior Software Engineer building products, scalable systems and interactive experiences.">
+<title>Maxwell M. Okoth — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script type="module" src="main.js"></script>
+</head><body>
+<div class="noise"></div><canvas id="world" aria-hidden="true"></canvas><div class="vignette"></div>
+<header><a class="brand" href="#top"><b>M.</b> MAXWELL OKOTH</a><nav><a href="#work">Work</a><a href="#craft">What I do</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="availability" href="https://www.linkedin.com/in/maxwellmandela"><i></i> OPEN TO OPPORTUNITIES</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></header>
+<div class="mobile-nav"><a href="#work">Work</a><a href="#craft">What I do</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<main id="top">
+<section class="hero shell"><div class="hero-copy"><p class="eyebrow">SOFTWARE ENGINEER <span>·</span> NAIROBI, KENYA</p><h1>I BUILD<br><em>SYSTEMS.</em><br>I MAKE THINGS<br><strong>HAPPEN.</strong></h1><p class="lead">I’m Maxwell — a software engineer who enjoys turning complicated problems into useful, dependable products. From backend architecture and AI workflows to interactive 3D worlds.</p><div class="actions"><a class="btn primary" href="#work">Explore my work ↘</a><a class="link" href="https://www.linkedin.com/in/maxwellmandela">Let’s connect ↗</a></div></div><aside><small>◉ &nbsp; CURRENTLY BUILDING</small><p>Products that solve real problems.<br>Experiences worth exploring.</p><span>01 / 05<br>SCROLL TO EXPLORE ↓</span></aside><div class="hero-foot">INDEPENDENT THINKER. SYSTEMS BUILDER.<span>SCROLL TO DISCOVER ↓</span></div></section>
+<section class="intro shell"><p class="eyebrow">A LITTLE BIT OF EVERYTHING. A LOT OF ENGINEERING.</p><h2>I work across the stack — <span>designing APIs, building platforms, integrating AI,</span> and occasionally making entire worlds you can drive through.</h2></section>
+<section class="work shell" id="work"><div class="section-head"><div><p class="eyebrow">01 — SELECTED WORK</p><h2>Things I’ve<br><span>put into motion.</span></h2></div><p>A selection of products, experiments and systems. Some are live, others are still evolving.</p></div><div class="projects">
+<article class="project featured"><div class="art aifit"><div class="grid"></div><div class="phone"><b>aifit<span>.</span></b><div>BODY SCAN<br><strong>◎</strong></div><i></i><i></i><i></i></div><small>FITNESS × TECHNOLOGY</small></div><label>01 / PRODUCT ENGINEERING <span>REACT NATIVE · SUPABASE</span></label><h3>AIFit Africa</h3><p>A measurement-led shopping experience connecting shoppers, partners and administrators — with scan workflows, order management and a serverless backend.</p><footer><i>MOBILE</i><i>EDGE FUNCTIONS</i><i>PRODUCT</i><a href="https://github.com/maxwellmandela/aifit">SOURCE ↗</a></footer></article>
+<article class="project"><div class="art xpress"><div class="sun"></div><div class="highway"></div><div class="car"></div><small>NAIROBI · FREE DRIVE</small></div><label>02 / INTERACTIVE 3D <span>THREE.JS · BLENDER</span></label><h3>XpressMadness</h3><p>A 3D free-drive experience inspired by the Nairobi Expressway, built around recognizable places, road details and a drivable world.</p><footer><i>3D WORLD</i><i>GAME DEV</i><a href="https://xpm-tau.vercel.app/">PLAY ↗</a></footer></article>
+<article class="project"><div class="art mart"><div class="shelf"></div><div class="shelf second"></div><b>▱</b><small>CITY FRESH MARKET</small></div><label>03 / WEB 3D <span>THREE.JS · VITE</span></label><h3>3D Shopping Game</h3><p>A playful supermarket experience where browsing becomes an interactive 3D journey through a virtual store.</p><footer><i>WEBGL</i><i>E-COMMERCE</i><a href="https://3dmart.vercel.app/">EXPLORE ↗</a></footer></article>
+<article class="project"><div class="art pos"><div class="receipt"><small>SALES SUMMARY</small><b>KES 12,450</b><i></i><i></i><i></i><strong>COMPLETE SALE</strong></div><small>BUILT FOR THE REAL WORLD</small></div><label>04 / BUSINESS SYSTEMS <span>REACT · SUPABASE</span></label><h3>MobiPOS</h3><p>An offline-first point-of-sale platform designed for local retail workflows, with a path toward Kenya’s eTIMS ecosystem.</p><footer><i>PWA</i><i>OFFLINE-FIRST</i><a href="https://mobipos.co.ke/">VISIT ↗</a></footer></article>
+<article class="project"><div class="art data"><div>SELECT <b>insight</b><br>FROM <b>your_data</b><br>WHERE <em>question</em> = true;</div><small>ASK YOUR DATA</small></div><label>05 / AI & DATA <span>PYTHON · LLM · SQL</span></label><h3>Datawise</h3><p>Natural-language data exploration that helps people turn questions into useful database queries and answers.</p><footer><i>LLM</i><i>DATA</i><i>BACKEND</i></footer></article>
+<article class="project more"><div class="more-art">BUILD<br>WHAT<br><em>MATTERS.</em><b>✳</b></div><label>06 / IN THE WORKSHOP <span>PRODUCT DEVELOPMENT</span></label><h3>More in the workshop</h3><p>RoleNext, Briefs & Bytes, and other experiments in product thinking, automation and software that makes work easier.</p><footer><i>PROTOTYPING</i><i>IDEAS → PRODUCTS</i></footer></article>
+</div></section>
+<section class="craft shell" id="craft"><div class="section-head"><div><p class="eyebrow">02 — THE ENGINEERING</p><h2>Different layers.<br><span>One mindset.</span></h2></div><p>I like understanding how the whole machine works — not just the part users can see.</p></div><div class="craft-grid">
+<div><small>01</small><b>⌘</b><h3>Backend & architecture</h3><p>APIs, data models, multi-tenant systems, integrations, performance and the details that keep products reliable.</p><em>PYTHON · PHP · NODE.JS · LARAVEL · FASTAPI</em></div>
+<div><small>02</small><b>◈</b><h3>AI & data systems</h3><p>LLM-powered workflows, retrieval-augmented generation, natural-language database querying and practical automation.</p><em>LLMS · RAG · SQL · SUPABASE</em></div>
+<div><small>03</small><b>▧</b><h3>Frontend & product</h3><p>Interfaces that make complex workflows feel clear — from responsive web apps to mobile experiences.</p><em>REACT · VUE · REACT NATIVE · JS</em></div>
+<div><small>04</small><b>✳</b><h3>3D & creative code</h3><p>Interactive environments, real-time graphics and experiments that bring software into physical-feeling spaces.</p><em>THREE.JS · BLENDER · WEBGL</em></div>
+</div></section>
+<section class="about shell" id="about"><div><p class="eyebrow">03 — A BIT ABOUT ME</p><h2>Curious by<br><span>default.</span></h2><div class="stamp">BASED IN<br><b>NAIROBI, KE</b> ↗</div></div><div class="about-copy"><h3>I’m a software engineer with 7+ years of experience building web platforms, business systems and digital products.</h3><p>My work has taken me through insurance technology, SaaS, data, mobile products and now real-time 3D. I enjoy the problem-solving side of engineering: understanding the moving parts, making good technical decisions and shipping something people can actually use.</p><p>I’m happiest building, learning a new tool, or figuring out how to make an ambitious idea practical.</p><div class="stats"><span>EXPERIENCE <b>7+ YEARS</b></span><span>BASED IN <b>NAIROBI, KENYA</b></span></div></div></section>
+<section class="contact shell" id="contact"><p class="eyebrow">04 — HAVE A GOOD PROBLEM?</p><h2>LET’S BUILD<br><em>SOMETHING.</em></h2><p>I’m open to remote engineering opportunities, interesting collaborations and ambitious products that need thoughtful execution.</p><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/maxwellmandela">Connect on LinkedIn ↗</a><a class="btn ghost" href="https://github.com/maxwellmandela">Explore GitHub ↗</a></div><div class="contact-foot">NAIROBI, KENYA · EAT. SLEEP. BUILD. REPEAT.<a href="#top">BACK TO TOP ↑</a></div></section>
+</main><footer class="site-footer"><span>© <b id="year"></b> MAXWELL M. OKOTH</span><span>DESIGNED TO KEEP EXPLORING.</span><span>MADE WITH CODE ✳</span></footer>
+</body></html>
