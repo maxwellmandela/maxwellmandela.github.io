@@ -107,3 +107,27 @@
 @media(max-width:900px){.hero{min-height:850px;padding-top:150px}.hero-copy{width:60%}.avatar-stage{right:-8vw;width:52vw;opacity:.72}.universe{grid-template-columns:1fr;gap:30px}.universe-stage{height:600px;width:min(100%,650px);margin:auto}}
 @media(max-width:650px){.hero{min-height:920px;height:auto;padding-top:125px;padding-bottom:130px;align-items:flex-start}.hero-copy{width:100%;max-width:100%}.hero h1{font-size:clamp(43px,12vw,66px)}.hero .lead{max-width:330px}.avatar-stage{top:43%;right:-18vw;width:90vw;height:48%;opacity:.38}.hero-metrics{gap:16px;margin-top:35px}.hero-foot{bottom:24px}.universe{padding-top:90px;padding-bottom:90px}.universe-stage{height:420px;width:100%;border-radius:42%}.universe-label{top:4%;left:5%}.universe-bottom{font-size:6px}.universe-controls{margin-top:28px}.universe-controls button{padding:12px}.universe-hint{bottom:12%;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.universe-controls button{transition:none}.avatar-orbit{animation:none}}
+
+/* Cinematic motion pass */
+@keyframes avatar-drift{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-17px,0) rotate(1deg)}}
+@keyframes aura-breathe{0%,100%{transform:scale(.92);opacity:.55;filter:blur(0)}50%{transform:scale(1.13);opacity:1;filter:blur(7px)}}
+@keyframes orbit-spin{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes orbit-spin-reverse{from{transform:rotate(38deg)}to{transform:rotate(-322deg)}}
+@keyframes scan-line{0%{top:15%;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:85%;opacity:0}}
+@keyframes caption-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.hero-avatar{animation:avatar-drift 7s ease-in-out infinite;transform-origin:50% 65%}
+.avatar-aura{animation:aura-breathe 5s ease-in-out infinite}
+.avatar-orbit.orbit-one{animation:orbit-spin 28s linear infinite}
+.avatar-orbit.orbit-two{animation:orbit-spin-reverse 36s linear infinite}
+.avatar-caption i{animation:caption-pulse 2.4s ease-in-out infinite}
+.scan-frame i{animation:scan-line 3.2s ease-in-out infinite}
+.universe-stage{box-shadow:inset 0 0 100px #0b7ba51a,0 0 90px #0b8fc01a}
+.universe-stage:before{animation:orbit-spin 85s linear infinite}
+.universe-stage:after{animation:orbit-spin-reverse 105s linear infinite}
+.universe-controls button{position:relative;overflow:hidden}
+.universe-controls button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#50c9e80b,transparent);transform:translateX(-110%);transition:transform .65s}
+.universe-controls button:hover:after,.universe-controls button.active:after{transform:translateX(110%)}
+.project.department-match .project-visual{border-color:#54d5e9;box-shadow:0 0 0 1px #54d5e944,0 22px 65px #0008}
+.project.department-match h3{color:var(--cyan)}
+@media(max-width:650px){.hero-avatar{animation-duration:9s}.avatar-orbit{opacity:.7}.universe-stage:before,.universe-stage:after{animation-duration:120s}}
+@media(prefers-reduced-motion:reduce){.hero-avatar,.avatar-aura,.avatar-orbit,.avatar-caption i,.scan-frame i,.universe-stage:before,.universe-stage:after{animation:none!important}}
