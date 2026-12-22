@@ -143,3 +143,77 @@
 @media(max-width:900px){.hero-copy{width:68%}.hero-visual{right:-10vw;width:58vw;opacity:.8}}
 @media(max-width:650px){.hero-copy{width:100%}.hero-visual{top:42%;right:-25vw;width:110vw;height:48%;opacity:.42}.hero-visual-label{font-size:6px}.about-coordinate{height:220px}}
 @media(prefers-reduced-motion:reduce){.hero-visual-core,.hero-visual:before,.hero-visual-ring{animation:none!important}}
+
+
+/* Readability pass: supporting copy and interface labels must stay legible. */
+:root{--muted:#b7c3cc;--faint:#a0afb9;--line:#34434e}
+body{font-size:16px}
+header .brand{font-size:12px}
+header nav a,header .availability{font-size:12px}
+header .availability{letter-spacing:.06em}
+.eyebrow{font-size:12px;line-height:1.55;letter-spacing:.12em}
+.hero .lead{font-size:16px;line-height:1.8;color:#c0cbd3}
+.hero .btn,.hero .link,.contact .btn{font-size:12px}
+.hero-foot{font-size:11px;line-height:1.5;color:#a6b5bf}
+.hero-metrics span{font-size:11px;line-height:1.65;color:#b1bec7}
+.universe-intro>p:not(.eyebrow){font-size:15px;line-height:1.8;color:#c0cbd3}
+.universe-controls button{min-height:54px}
+.universe-controls i{font-size:11px}
+.universe-controls span{font-size:14px}
+.universe-controls b{font-size:15px}
+.universe-label,.universe-hint,.universe-bottom{font-size:11px;line-height:1.5;color:#b0c1cb}
+.universe-label span{font-size:12px}
+.universe-label small{font-size:10px;color:#a0b2bd}
+.universe-core-label{font-size:11px}
+.universe-core-label b{font-size:19px}
+.universe-bottom{font-size:10px;color:#9aadb8}
+.section-head>p{font-size:14px;line-height:1.85;color:#c0cbd3}
+.project label{font-size:11px;line-height:1.6;color:#a9b8c2}
+.project h3{font-size:26px}
+.project p{font-size:15px;line-height:1.85;color:#c0cbd3}
+.project footer i{font-size:10px;padding:7px 9px;color:#bdc9d1}
+.project footer a{font-size:11px}
+.project-visual .visual-caption,.project-visual .visual-index,.project-visual .image-cta{font-size:10px}
+.scan-card>small{font-size:10px}
+.code-window{font-size:13px;line-height:1.9}
+.window-dots{font-size:11px}
+.query-result{font-size:11px}
+.role-pills i{font-size:10px}
+.flip-top span,.flip-stats small,.resque-ticket strong,.briefs-copy small{font-size:10px}
+.private-tag{font-size:10px}
+.craft-grid small{font-size:11px}
+.craft-grid h3{font-size:18px}
+.craft-grid p{font-size:14px;line-height:1.85;color:#c0cbd3}
+.craft-grid em{font-size:10px;line-height:1.7}
+.about-coordinate>span:nth-child(2){font-size:11px}
+.about-coordinate i{font-size:10px}
+.about-copy p{font-size:15px;line-height:1.9;color:#c0cbd3}
+.stats{font-size:11px}
+.contact>p:not(.eyebrow){font-size:15px;line-height:1.9;color:#c0cbd3}
+.contact-foot{font-size:11px;color:#a0afb9}
+.site-footer{font-size:10px;color:#a0afb9}
+.project{transform-style:preserve-3d;backface-visibility:hidden}
+.intro h2,.section-head,.project,.craft-grid>div,.about-coordinate,.about-copy,.contact h2{transform-style:preserve-3d}
+@media(max-width:650px){
+ .mobile-nav a{font-size:14px}
+ .hero .lead{font-size:15px}
+ .hero-metrics span{font-size:10px}
+ .hero-foot{font-size:10px}
+ .universe-intro>p:not(.eyebrow){font-size:14px}
+ .universe-controls span{font-size:13px}
+ .universe-label,.universe-hint{font-size:10px}
+ .universe-label small{font-size:10px}
+ .universe-bottom{font-size:9px}
+ .project label{font-size:10px}
+ .project h3{font-size:24px}
+ .project p{font-size:14px}
+ .project footer i{font-size:10px}
+ .section-head>p,.craft-grid p,.about-copy p,.contact>p:not(.eyebrow){font-size:14px}
+ .craft-grid em{font-size:10px}
+ .contact-foot{font-size:10px}
+ .site-footer{font-size:10px}
+ .project-visual .visual-caption,.project-visual .visual-index,.project-visual .image-cta{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project,.craft-grid>div,.intro h2,.section-head,.about-coordinate,.about-copy,.contact h2{transform:none!important;filter:none!important}
+}
