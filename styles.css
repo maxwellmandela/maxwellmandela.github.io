@@ -217,3 +217,14 @@ header .availability{letter-spacing:.06em}
 @media(prefers-reduced-motion:reduce){
  .project,.craft-grid>div,.intro h2,.section-head,.about-coordinate,.about-copy,.contact h2{transform:none!important;filter:none!important}
 }
+
+/* Keep even secondary labels comfortably readable on every screen. */
+.project footer i,.project footer a,.project-visual .visual-caption,.project-visual .visual-index,.project-visual .image-cta,
+.scan-card>small,.role-pills i,.flip-top span,.flip-stats small,.resque-ticket strong,.briefs-copy small,
+.private-tag,.craft-grid em,.about-coordinate i,.contact-foot,.site-footer{font-size:11px}
+@media(max-width:650px){
+ .hero-metrics span,.hero-foot,.universe-label,.universe-hint,.universe-bottom,.project label,
+ .project footer i,.project footer a,.project-visual .visual-caption,.project-visual .visual-index,
+ .project-visual .image-cta,.private-tag,.craft-grid em,.contact-foot,.site-footer{font-size:11px}
+ .universe-bottom{white-space:normal;width:84%;text-align:center;line-height:1.6}
+}
