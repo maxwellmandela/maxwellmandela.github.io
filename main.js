@@ -35,9 +35,15 @@ function makeWallCardTexture(project,index){
  ctx.beginPath();ctx.arc(980,275,145,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  ctx.strokeStyle='#526c42';ctx.lineWidth=5;
  for(let r=65;r<205;r+=42){ctx.beginPath();ctx.ellipse(980,275,r,r*.48,-.45,0,Math.PI*2);ctx.stroke()}
- ctx.fillStyle='#31452f';ctx.font='800 78px Arial, sans-serif';
- const title=project.title;ctx.fillText(title,76,365,820);
- ctx.fillStyle='#536b3d';ctx.font='500 26px monospace';ctx.fillText(project.label,80,425);
+ ctx.fillStyle='#31452f';
+ const title=project.title;
+ let titleSize=78;ctx.font=`800 ${titleSize}px Arial, sans-serif`;
+ while(ctx.measureText(title).width>700&&titleSize>48){titleSize-=2;ctx.font=`800 ${titleSize}px Arial, sans-serif`}
+ ctx.textAlign='left';ctx.fillText(title,76,365);
+ ctx.fillStyle='#536b3d';
+ let labelSize=26;ctx.font=`500 ${labelSize}px monospace`;
+ while(ctx.measureText(project.label).width>720&&labelSize>16){labelSize-=1;ctx.font=`500 ${labelSize}px monospace`}
+ ctx.fillText(project.label,80,425);
  ctx.fillStyle='#536b3d';ctx.fillRect(80,485,150,7);
  ctx.fillStyle='#40553a';ctx.font='500 20px monospace';ctx.fillText('IDEAS TAKE SHAPE.',80,660);
  ctx.fillStyle='#40553a';ctx.font='500 18px monospace';ctx.textAlign='right';ctx.fillText('THE BUILD GALLERY',1120,660);
@@ -49,7 +55,8 @@ function buildProjectWalls(){
   const z=-9-index*13.1;
   const group=new THREE.Group();
   group.position.set(side*9.25,1.25,z);
-  group.rotation.y=side===1?-Math.PI/2+.34:Math.PI/2-.34;
+  // Keep every exhibit's face square to the alley; angled panels can expose their reverse side as the camera passes.
+  group.rotation.y=side===1?-Math.PI/2:Math.PI/2;
   scene.add(group);
   const frameMat=mat(0xc9d18c,.38,.16);
   const backing=box(group,6.45,4.25,.24,0,0,-.12,mat(0x1d3024,.55,.12));
@@ -58,7 +65,7 @@ function buildProjectWalls(){
   box(group,.14,4.25,.3,-3.22,0,0,frameMat);
   box(group,.14,4.25,.3,3.22,0,0,frameMat);
   const texture=makeWallCardTexture(project,index);
-  const panel=new THREE.Mesh(new THREE.PlaneGeometry(6.3,4.05),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(6.3,4.05),new THREE.MeshBasicMaterial({map:texture,side:THREE.FrontSide}));
   panel.position.z=.035;group.add(panel);
   const glow=new THREE.PointLight(0xdce99a,2.4,8);glow.position.set(0,0,1.4);group.add(glow);
   wallCards.push({group,glow,z,base:1,index});
