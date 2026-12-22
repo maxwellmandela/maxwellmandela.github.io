@@ -93,12 +93,17 @@ function buildOffice(){
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1,80),mat(0x6a7950,.92));floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.25,centerZ);floor.scale.set(rx,rz,1);scene.add(floor);
  const rug=new THREE.Mesh(new THREE.CircleGeometry(1,80),mat(0x899765,.95));rug.rotation.x=-Math.PI/2;rug.position.set(0,-2.21,centerZ);rug.scale.set(7.7,9.3,1);scene.add(rug);
  for(let i=0;i<segments;i++){
-  const a=(i/segments)*Math.PI*2, x=rx*Math.cos(a), z=centerZ+rz*Math.sin(a);
+  const a=(i/segments)*Math.PI*2;
+  // Leave a generous opening at the front of the oval so the gallery alley flows into the office.
+  if(Math.sin(a)>.91&&Math.abs(Math.cos(a))<.42)continue;
+  const x=rx*Math.cos(a),z=centerZ+rz*Math.sin(a);
   const tx=-rx*Math.sin(a),tz=rz*Math.cos(a),len=Math.sqrt(tx*tx+tz*tz)*(Math.PI*2/segments)*1.08;
   const yaw=Math.atan2(-tz,tx);
   box(scene,len,6.2,.48,x,.55,z,wallMat,0,yaw,0);
   if(i%4===0)box(scene,len*.65,.12,.62,x,3.68,z,trim,0,yaw,0);
  }
+ // Framed entrance to the oval room, with the center left open for the camera's approach.
+ box(scene,.34,5.25,.62,-4.55,.55,-127.0,trim);box(scene,.34,5.25,.62,4.55,.55,-127.0,trim);box(scene,9.45,.34,.62,0,3.18,-127.0,trim);
  // Soft perimeter lighting makes the oval room read as a destination, not another corridor.
  const ceiling=new THREE.Mesh(new THREE.CircleGeometry(1,80),mat(0x354a32));ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,3.75,centerZ);ceiling.scale.set(rx,rz,1);scene.add(ceiling);
  const warm=new THREE.PointLight(0xffe6a3,42,30);warm.position.set(0,3,-140);scene.add(warm);
