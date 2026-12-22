@@ -3,6 +3,7 @@ const canvas=document.querySelector('#world');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width: 700px)').matches;
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
+const scrollMotion={scale:.58,x:3.05,y:.08,twist:0,tilt:0,cameraZ:15.5,cameraX:0,lookX:1.2,particle:1};
 let renderer,scene,camera,system,clock,raf=0,drag=false,lastX=0,lastY=0,rotX=0,rotY=0,focusTarget=null,world;
 const departments=[
  {id:'systems',name:'Systems & Architecture',color:0x43d5ee,projects:['MobiPOS','FLIP — Repairs & Legal','MyResQue']},
@@ -61,19 +62,28 @@ function build(){
 }
 function universeProgress(){const stage=document.querySelector('.universe-stage');if(!stage)return 0;const r=stage.getBoundingClientRect(),center=r.top+r.height*.5;return 1-clamp(Math.abs(center-innerHeight*.5)/(innerHeight*.95),0,1)}
 function animate(){
- raf=requestAnimationFrame(animate);const t=clock.getElapsedTime(),u=world,p=universeProgress();
+ raf=requestAnimationFrame(animate);const t=clock.getElapsedTime(),u=world;
  if(!drag&&focusTarget===null)rotY+=.00065;
- system.rotation.y=lerp(system.rotation.y,rotY,.035);system.rotation.x=lerp(system.rotation.x,rotX,.035);
- const targetScale=lerp(.52,1.05,p);
- system.scale.setScalar(lerp(system.scale.x,targetScale,.045));
- const desktopX=lerp(3.0,2.25,p);system.position.x=lerp(system.position.x,mobile?0:desktopX,.035);
- system.position.y=lerp(system.position.y,lerp(.1,-.15,p),.035);
+ // The scroll story drives the camera and orbital field through each chapter.
+ system.rotation.y=lerp(system.rotation.y,rotY+scrollMotion.twist,.035);
+ system.rotation.x=lerp(system.rotation.x,rotX+scrollMotion.tilt,.035);
+ system.scale.setScalar(lerp(system.scale.x,scrollMotion.scale,.045));
+ system.position.x=lerp(system.position.x,mobile?scrollMotion.x*.35:scrollMotion.x,.035);
+ system.position.y=lerp(system.position.y,scrollMotion.y,.035);
  u.core.rotation.y=t*.17;u.core.rotation.x=Math.sin(t*.31)*.11;
+ u.core.scale.setScalar(1+Math.sin(t*1.25)*.025);
  u.corona.rotation.y=-t*.08;u.corona.rotation.x=t*.045;
  u.planets.forEach(({planet,planetRig,moonOrbit},i)=>{const q=planetRig.userData,a=q.phase+t*q.speed;planetRig.position.set(Math.cos(a)*q.radius,Math.sin(a)*q.radius*q.tilt,Math.sin(a*1.35+i)*.28);planet.rotation.y=t*(.22+i*.07);planet.rotation.z=Math.sin(t*.4+i)*.09;moonOrbit.rotation.y=t*(.8+i*.2)});
- u.asteroidBelt.rotation.z=t*.018;u.starField.rotation.y=t*.002;u.nebula.rotation.z=Math.sin(t*.04)*.015;
- camera.position.y=lerp(camera.position.y,Math.sin(t*.18)*.09,.025);camera.position.z=lerp(camera.position.z,lerp(15.5,12.2,p),.025);camera.lookAt(mobile?0:1.2,0,0);
- // A subtle breathing glow, more pronounced when the universe is in view.
+ u.asteroidBelt.rotation.z=t*.018+scrollMotion.twist*.08;
+ u.starField.rotation.y=t*.002+scrollMotion.twist*.025;
+ u.starField.rotation.x=scrollMotion.tilt*.08;
+ u.nebula.rotation.z=Math.sin(t*.04)*.015+scrollMotion.twist*.035;
+ u.nebula.scale.setScalar(lerp(u.nebula.scale.x,scrollMotion.particle,.035));
+ camera.position.x=lerp(camera.position.x,scrollMotion.cameraX,.025);
+ camera.position.y=lerp(camera.position.y,Math.sin(t*.18)*.09+scrollMotion.y*.18,.025);
+ camera.position.z=lerp(camera.position.z,scrollMotion.cameraZ,.025);
+ camera.lookAt(scrollMotion.lookX,0,0);
+ // A subtle breathing glow remains visible as the scene changes scale.
  u.core.children[1].material.opacity=.12+Math.sin(t*1.8)*.035;
  renderer.render(scene,camera);
 }
@@ -95,5 +105,25 @@ const menuButton=document.querySelector('.menu'),menu=document.querySelector('.m
 menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
 document.querySelector('#year').textContent=new Date().getFullYear();
-function revealContent(){if(!window.gsap||!window.ScrollTrigger||reduced)return;gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.project,.craft-grid>div,.about-copy,.section-head').forEach(el=>gsap.from(el,{y:42,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}))}
+function revealContent(){
+ if(!window.gsap||!window.ScrollTrigger||reduced)return;
+ gsap.registerPlugin(ScrollTrigger);
+ // A single scrubbed camera journey: orbit -> dive -> project fly-through -> energy field.
+ const story=gsap.timeline({scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1.15}});
+ story.to(scrollMotion,{scale:1.05,x:2.2,y:-.15,twist:.55,tilt:.12,cameraZ:12.2,cameraX:0,lookX:1.2,particle:1.2,ease:'none'},.12)
+  .to(scrollMotion,{scale:2.85,x:-1.25,y:.12,twist:2.35,tilt:.48,cameraZ:8.1,cameraX:.15,lookX:0,particle:1.9,ease:'none'},.29)
+  .to(scrollMotion,{scale:1.05,x:3.25,y:.15,twist:3.75,tilt:-.32,cameraZ:13.6,cameraX:-.35,lookX:-.2,particle:1.05,ease:'none'},.48)
+  .to(scrollMotion,{scale:2.15,x:-2.1,y:-.7,twist:5.55,tilt:.72,cameraZ:10,cameraX:.2,lookX:0,particle:1.65,ease:'none'},.7)
+  .to(scrollMotion,{scale:3.35,x:1.75,y:1.05,twist:7.25,tilt:-.42,cameraZ:8.4,cameraX:-.25,lookX:0,particle:2.1,ease:'none'},.86)
+  .to(scrollMotion,{scale:.48,x:0,y:0,twist:9.4,tilt:0,cameraZ:17,cameraX:0,lookX:0,particle:.82,ease:'none'},.98);
+ // Editorial reveals with depth and directional movement, not generic fade-ups.
+ gsap.from('.intro h2',{y:90,rotateX:-9,transformOrigin:'50% 100%',opacity:0,filter:'blur(12px)',duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'#intro',start:'top 78%',once:true}});
+ gsap.utils.toArray('.section-head').forEach((el,i)=>gsap.from(el,{x:i%2?-65:65,y:35,opacity:0,rotateY:i%2?7:-7,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 82%',once:true}}));
+ gsap.utils.toArray('.project').forEach((el,i)=>gsap.from(el,{y:110,opacity:0,rotateX:i%2?9:-7,rotateY:i%2?-5:5,scale:.92,transformOrigin:'50% 50%',duration:1.15,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ gsap.utils.toArray('.craft-grid>div').forEach((el,i)=>gsap.from(el,{y:90,opacity:0,rotateX:14,delay:i*.06,duration:1,ease:'power4.out',scrollTrigger:{trigger:'.craft-grid',start:'top 82%',once:true}}));
+ gsap.from('.about-coordinate',{scale:.72,rotation:-14,opacity:0,filter:'blur(10px)',duration:1.3,ease:'back.out(1.5)',scrollTrigger:{trigger:'#about',start:'top 72%',once:true}});
+ gsap.from('.about-copy',{x:90,opacity:0,rotateY:-8,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'.about-copy',start:'top 82%',once:true}});
+ gsap.from('.contact h2',{y:120,skewY:8,opacity:0,clipPath:'inset(0 0 100% 0)',duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'#contact',start:'top 78%',once:true}});
+ ScrollTrigger.refresh();
+}
 init3D();addEventListener('load',revealContent,{once:true});
